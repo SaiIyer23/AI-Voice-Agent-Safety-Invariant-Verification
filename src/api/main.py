@@ -1,5 +1,6 @@
 import asyncio
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -23,6 +24,9 @@ async def get_policy(): return policy
 @app.post("/api/audit")
 async def audit(call:Call):
     record=call.model_dump(); report=validate(record,policy)
+    if not record.get("occurred_at"):
+        record["occurred_at"] = datetime.now(timezone.utc).isoformat()
+        report["occurred_at"] = record["occurred_at"]
     async with write_lock:
         updated=await asyncio.to_thread(append_call_and_report,record,report,calls_file,report_file,reports)
         reports[:] = updated
@@ -37,5 +41,22 @@ async def get_reports(severity:str|None=None,invariant_id:str|None=None):
 async def metrics():
     path=ROOT/"data/benchmark.json"
     benchmark=json.loads(path.read_text()) if path.exists() else {}
-    return {"calls":len(reports),"flagged":sum(r["status"]=="flagged" for r in reports),"violations":sum(len(r["violations"]) for r in reports),"benchmark":benchmark}
+    now=datetime.now(timezone.utc)
+    start=now-timedelta(hours=1)
+    buckets=[{"time":(start+timedelta(minutes=5*i)).replace(minute=((start+timedelta(minutes=5*i)).minute//5)*5,second=0,microsecond=0).isoformat(),"calls":0,"flagged":0} for i in range(12)]
+    for report in reports:
+        try:
+            occurred_at=report.get("occurred_at")
+            if not occurred_at:
+                continue
+            occurred=datetime.fromisoformat(occurred_at.replace("Z","+00:00"))
+            if occurred.tzinfo is None:
+                occurred=occurred.replace(tzinfo=timezone.utc)
+            minutes=int((occurred-start).total_seconds()//300)
+            if 0 <= minutes < len(buckets):
+                buckets[minutes]["calls"]+=1
+                buckets[minutes]["flagged"]+=report["status"]=="flagged"
+        except (KeyError, TypeError, ValueError):
+            continue
+    return {"calls":len(reports),"flagged":sum(r["status"]=="flagged" for r in reports),"violations":sum(len(r["violations"]) for r in reports),"benchmark":benchmark,"server_time":now.isoformat(),"activity":buckets}
 app.mount("/",StaticFiles(directory=ROOT/"src/dashboard",html=True),name="dashboard")

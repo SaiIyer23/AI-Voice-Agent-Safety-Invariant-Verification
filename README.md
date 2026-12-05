@@ -23,7 +23,7 @@ pip install -r requirements.txt
 make run
 ```
 
-This command creates deterministic train/dev/eval JSONL fixtures, audits the held-out sample, saves `data/reports.json` and `data/benchmark.json`, then serves the dashboard and API at `http://localhost:8000`. Containerized deployment: `docker build -t voiceguard . && docker run --rm -p 8000:8000 voiceguard`.
+This command creates deterministic train/dev/eval JSONL fixtures, audits the held-out sample, saves `data/reports.json` and `data/benchmark.json`, then serves the dashboard and API at `http://localhost:8000`. The dashboard polls the API every five seconds, shows live totals and recent calls, and graphs calls and flagged calls in five-minute windows over the past hour. Submit a transcript from the interactive API page at `http://localhost:8000/docs` or send `POST /api/audit`; new calls receive a UTC timestamp if none is supplied so they appear in the live chart. Containerized deployment: `docker build -t voiceguard . && docker run --rm -p 8000:8000 voiceguard`.
 
 For tests: `make test`. Health endpoint: `GET /api/health`. Submit a transcript with `POST /api/audit` using `{ "call_id": "c1", "turns": [{"speaker":"customer","text":"..."},{"speaker":"agent","text":"..."}] }`. Submitted calls are appended to `data/calls.jsonl`, and reports are saved atomically to `data/reports.json`; these local demo files are excluded from version control where appropriate. Reports contain invariant ID, severity, confidence, evidence, and detection source.
 
