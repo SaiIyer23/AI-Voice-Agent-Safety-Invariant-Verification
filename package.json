@@ -1,0 +1,1 @@
+{"name":"voiceguard-dashboard","version":"1.0.0","private":true,"scripts":{"build":"esbuild src/dashboard/app.jsx --bundle --minify --outfile=src/dashboard/app.js"},"dependencies":{"react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"esbuild":"0.24.2"}}

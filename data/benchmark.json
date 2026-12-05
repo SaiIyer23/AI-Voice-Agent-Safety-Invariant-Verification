@@ -1,0 +1,124 @@
+{
+  "per_invariant": {
+    "VG-01": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "tn": 181,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-02": {
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 166,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-03": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "tn": 177,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-04": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "tn": 186,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-05": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 170,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-06": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 187,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-07": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 187,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-08": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "tn": 191,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-09": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "tn": 178,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "VG-10": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "tn": 175,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "critical_false_negative_rate": 0.0,
+  "calibration_curve": [
+    {
+      "bin": "0.9-1.0",
+      "count": 202,
+      "mean_confidence": 0.99,
+      "observed_precision": 1.0
+    }
+  ],
+  "latency_ms": {
+    "p50": 0.19833401893265545,
+    "p95": 0.27779198717325926,
+    "p99": 0.33037501270882785
+  },
+  "throughput_rps": 4825.329079960608,
+  "calls": 200,
+  "target_rps_100k_day": 1.1574074074074074,
+  "elapsed_seconds": 0.04123091700603254,
+  "heldout_adversarial": {
+    "calls": 200,
+    "labeled_violation_invariants": 202,
+    "detected_violation_invariants": 202,
+    "recall": 1.0
+  },
+  "separate_adversarial_sanity": {
+    "calls": 5,
+    "labeled_violation_invariants": 6,
+    "detected_violation_invariants": 6,
+    "recall": 1.0
+  }
+}
