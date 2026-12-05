@@ -3,7 +3,7 @@
 Candidate Name: [CANDIDATE DETAILS REQUIRED]
 Institution & Roll Identifier: [CANDIDATE DETAILS REQUIRED]
 GitHub Repository Link: https://github.com/SaiIyer23/AI-Voice-Agent-Safety-Invariant-Verification
-Target Commit Hash: [SET AFTER FINAL COMMIT]
+Target Commit Hash: aff0cf21214910d839e420eabd530f1549c9d4c7
 
 ## 1. Problem Definition
 
